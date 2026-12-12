@@ -1,16 +1,44 @@
-# React + Vite
+# Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight React application for tracking personal spending and viewing totals in different currencies.
 
-Currently, two official plugins are available:
+[Live demo](https://expense-tracker-olive-xi-61.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Add and delete expenses with a name, USD amount and category.
+- View total spending and a category-wise breakdown.
+- Convert the total to USD, EUR, GBP, INR or JPY using an external exchange-rate API.
+- Display loading and error states for exchange-rate requests.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+React 19, JavaScript, Vite, CSS and ExchangeRate-API.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting started
+
+Requires a Node.js version compatible with Vite 7.
+
+```bash
+git clone https://github.com/yatinkaushik/Expense_tracker.git
+cd Expense_tracker
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview production build |
+
+## Implementation
+
+The application uses React state to manage expenses and the selected currency. The summary is derived from the expense list, and exchange rates are fetched from a public HTTP API.
+
+## Current limitations
+
+Expenses are stored in memory and reset on reload. There is no backend, account system or persistent storage. Currency conversion depends on the availability of the external API. This is a frontend learning project, not a financial accounting system.
